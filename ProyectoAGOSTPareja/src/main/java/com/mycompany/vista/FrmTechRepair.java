@@ -93,9 +93,9 @@ public class FrmTechRepair extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblOrdenes);
 
-        btnRegistrar.setText("jButton1");
+        btnRegistrar.setText("Registrar Orden");
 
-        btnAvanzar.setText("jButton1");
+        btnAvanzar.setText("Avanzar Estado");
 
         cmbFiltroEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 

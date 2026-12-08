@@ -279,12 +279,12 @@
     </Container>
     <Component class="javax.swing.JButton" name="btnRegistrar">
       <Properties>
-        <Property name="text" type="java.lang.String" value="jButton1"/>
+        <Property name="text" type="java.lang.String" value="Registrar Orden"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnAvanzar">
       <Properties>
-        <Property name="text" type="java.lang.String" value="jButton1"/>
+        <Property name="text" type="java.lang.String" value="Avanzar Estado"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JComboBox" name="cmbFiltroEstado">
