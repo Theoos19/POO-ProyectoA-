@@ -60,9 +60,25 @@ public class FrmTechRepair extends javax.swing.JFrame {
         };
         tblOrdenes.setModel(this.modeloTabla);
         tblOrdenes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tblOrdenes.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        fijarAnchoColumna(0, 70);
+        fijarAnchoColumna(1, 140);
+        fijarAnchoColumna(2, 150);
+        fijarAnchoColumna(3, 340);
+        fijarAnchoColumna(4, 90);
+        fijarAnchoColumna(5, 120);
+        fijarAnchoColumna(6, 110);
+        tblOrdenes.getTableHeader().setReorderingAllowed(false);
+        tblOrdenes.getTableHeader().setResizingAllowed(false);
 
         actualizarControlesPorTipo();
         refrescarTabla();
+    }
+
+    private void fijarAnchoColumna(int indice, int ancho){
+        javax.swing.table.TableColumn columna = tblOrdenes.getColumnModel().getColumn(indice);
+        columna.setPreferredWidth(ancho);
+        columna.setWidth(ancho);
     }
 
     private void actualizarControlesPorTipo(){
@@ -400,10 +416,10 @@ public class FrmTechRepair extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(cmbFiltroEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 851, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lblRecaudacion, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(lblRecaudacion, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(69, 69, 69))))
         );
         layout.setVerticalGroup(
