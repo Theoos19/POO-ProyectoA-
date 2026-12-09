@@ -21,7 +21,7 @@ public abstract class EquipoReparacion {
     private boolean respaldoDatos;
     private boolean limpiezaInterna;
     
-    public EquipoReparacion(String nombreCliente, String fallaReportada, String urgencia, int horasManoObra, boolean respaldoDatos, boolean LimpiezaInterna){
+    public EquipoReparacion(String nombreCliente, String fallaReportada, String urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna){
         
         this.codigoOrden = "ORD-" + (++contadorOrden);
         setNombreCliente(nombreCliente);
