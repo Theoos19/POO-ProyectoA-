@@ -40,6 +40,64 @@ public class FrmTechRepair extends javax.swing.JFrame {
     private DefaultTableModel modeloTabla;
     private List<EquipoReparacion> ordenesVisibles;
     
+    private void configurarComponentes(){
+        cmbTipoEquipo.setModel(new DefaultComboBoxModel<>(new String[]{"Smartphone", "Laptop", "Consola de Videojuegos"}));
+        cmbSistemaOperativo.setModel(new DefaultComboBoxModel<>(new String[]{"Android", "iOS"}));
+        cmbFiltroEstado.setModel(new DefaultComboBoxModel<>(new String[]{"TODOS", "RECIBIDO", "EN_DIAGNOSTICO", "LISTO_ENTREGA"}));
+
+        rbNormal.setSelected(true);
+
+        spnHoras.setModel(new SpinnerNumberModel(1, 1, 40, 1));
+        spnControles.setModel(new SpinnerNumberModel(0, 0, 4, 1));
+
+        this.modeloTabla = new DefaultTableModel(new Object[]{"Orden", "Cliente", "Tipo", "Especificación", "Urgencia", "Estado", "Presupuesto"}, 0){
+            @Override
+            public boolean isCellEditable(int fila, int columna){
+                return false;
+            }
+        };
+        tblOrdenes.setModel(this.modeloTabla);
+        tblOrdenes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        actualizarControlesPorTipo();
+        refrescarTabla();
+    }
+    
+    private void actualizarControlesPorTipo(){
+        String tipo = (String) cmbTipoEquipo.getSelectedItem();
+        boolean esSmartphone = "Smartphone".equals(tipo);
+        boolean esLaptop = "Laptop".equals(tipo);
+        boolean esConsola = "Consola de Videojuegos".equals(tipo);
+
+        cmbSistemaOperativo.setEnabled(esSmartphone);
+        chkCambioPantalla.setEnabled(esSmartphone);
+        chkLaptopGamer.setEnabled(esLaptop);
+        chkRepuestoImportado.setEnabled(esLaptop);
+        spnControles.setEnabled(esConsola);
+
+        if(!esSmartphone){
+            cmbSistemaOperativo.setSelectedIndex(0);
+            chkCambioPantalla.setSelected(false);
+        }
+        if(!esLaptop){
+            chkLaptopGamer.setSelected(false);
+            chkRepuestoImportado.setSelected(false);
+        }
+        if(!esConsola){
+            spnControles.setValue(0);
+        }
+    }
+
+    private String obtenerUrgencia(){
+        if(rbPrioritario.isSelected()){
+            return "PRIORITARIO";
+        }
+        if(rbGarantia.isSelected()){
+            return "GARANTIA";
+        }
+        return "NORMAL";
+    }
+    
     
     
     /**
