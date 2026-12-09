@@ -98,6 +98,77 @@ public class FrmTechRepair extends javax.swing.JFrame {
         return "NORMAL";
     }
     
+    private void registrarOrden(){
+        try{
+            String tipo = (String) cmbTipoEquipo.getSelectedItem();
+            String cliente = txtCliente.getText();
+            String falla = txtFalla.getText();
+            String urgencia = obtenerUrgencia();
+            int horas = (Integer) spnHoras.getValue();
+            boolean respaldo = chkRespaldo.isSelected();
+            boolean limpieza = chkLimpieza.isSelected();
+
+            EquipoReparacion equipo;
+            if("Smartphone".equals(tipo)){
+                equipo = new Smartphone(cliente, falla, urgencia, horas, respaldo, limpieza,
+                        (String) cmbSistemaOperativo.getSelectedItem(), chkCambioPantalla.isSelected());
+            }
+            else if("Laptop".equals(tipo)){
+                equipo = new Laptop(cliente, falla, urgencia, horas, respaldo, limpieza,
+                        chkLaptopGamer.isSelected(), chkRepuestoImportado.isSelected());
+            }
+            else{
+                equipo = new ConsolaVideojuegos(cliente, falla, urgencia, horas, respaldo, limpieza,
+                        (Integer) spnControles.getValue());
+            }
+
+            this.gestor.registrarOrden(equipo);
+            limpiarFormulario();
+            refrescarTabla();
+        }
+        catch(IllegalArgumentException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Datos inválidos", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void avanzarEstado(){
+        int fila = tblOrdenes.getSelectedRow();
+        if(fila < 0){
+            return;
+        }
+        EquipoReparacion equipo = this.ordenesVisibles.get(fila);
+        String estado = equipo.getEstado();
+
+        if("RECIBIDO".equals(estado)){
+            equipo.setEstado("EN_DIAGNOSTICO");
+        }
+        else if("EN_DIAGNOSTICO".equals(estado)){
+            equipo.setEstado("LISTO_ENTREGA");
+        }
+        else{
+            return;
+        }
+        refrescarTabla();
+    }
+
+    private void refrescarTabla(){
+        String filtro = (String) cmbFiltroEstado.getSelectedItem();
+        this.ordenesVisibles = this.gestor.filtrarPorEstado(filtro);
+        this.modeloTabla.setRowCount(0);
+        for(EquipoReparacion equipo : this.ordenesVisibles){
+            this.modeloTabla.addRow(new Object[]{
+                equipo.getCodigoOrden(),
+                equipo.getNombreCliente(),
+                obtenerNombreTipo(equipo),
+                equipo.getEspecificacionTecnica(),
+                obtenerTextoUrgencia(equipo.getUrgencia()),
+                equipo.getEstado(),
+                String.format(Locale.US, "L %,.2f", equipo.calcularPresupuesto())
+            });
+        }
+        actualizarRecaudacion();
+    }
+    
     
     
     /**
@@ -304,7 +375,7 @@ public class FrmTechRepair extends javax.swing.JFrame {
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(70, 70, 70)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(cmbTipoEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
